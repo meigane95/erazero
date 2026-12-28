@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Era ZERO</title>
+<meta name="description" content="Era ZERO: visual novel đọc trên trình duyệt, bản fan làm, phi thương mại.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="chars"></div>
+  <div id="mono"></div>
+  <div id="box"><div id="name"></div><div id="text" aria-live="polite"></div><div id="next">▼</div></div>
+  <div id="choices"></div>
+  <div id="bar">
+    <button data-a="log">Nhật ký</button><button data-a="auto">Tự động</button><button data-a="skip">Tua</button>
+    <button data-a="save">Lưu</button><button data-a="load">Tải</button><button data-a="full">Toàn màn hình</button><button data-a="menu">Menu</button>
+  </div>
+  <div id="title">
+    <h1>ERA <span>ZERO</span></h1>
+    <nav>
+      <button data-a="continue">Đọc tiếp</button><button data-a="start">Bắt đầu</button>
+      <button data-a="chapters">Danh sách chương</button><button data-a="load">Tải bản lưu</button>
+    </nav>
+    <p>Bản fan làm, phi thương mại. Nhân vật và cốt truyện © miHoYo.</p>
+  </div>
+  <div id="panel"><header><h2></h2><button data-a="close" aria-label="Đóng">✕</button></header><div id="list"></div></div>
+</div>
+<script src="data/nen.js?v=1"></script>
+<script src="data/truyen.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>

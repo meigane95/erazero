@@ -1,0 +1,98 @@
+(() => {
+const {nhanVat, chuong, dong} = TRUYEN, $ = s => document.querySelector(s);
+const el = {bg:$('#bg'), chars:$('#chars'), mono:$('#mono'), box:$('#box'), name:$('#name'), text:$('#text'), next:$('#next'), choices:$('#choices'), bar:$('#bar'), title:$('#title'), panel:$('#panel'), list:$('#list')};
+const SLOT = {L:.31, C:.5, R:.69}, KEY = 'erazero-';
+const store = {get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch{return null}}, set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}}};
+const at = id => dong.findIndex(d => d.id === id);
+let i = 0, typing = 0, full = '', auto = false, skip = false, timer = 0, log = [], playing = false, curBg = '';
+
+function setBg(id){
+  if (id === curBg) return; curBg = id; $('#stage').classList.toggle('cg', id.startsWith('cg'));
+  const n = NEN[id] || {};
+  el.bg.style.background = n.anh ? `#000 url("${n.anh}") center/cover` : (n.mau || '#000');
+}
+function setChars(d){
+  const want = d.s || [], keep = new Set();
+  for (const [c, slot] of want){
+    const k = c + slot, v = nhanVat[c]; keep.add(k);
+    let im = el.chars.querySelector(`[data-k="${k}"]`);
+    if (!im){
+      im = new Image(); im.dataset.k = k; im.alt = ''; im.src = 'images/nhan-vat/' + v.anh;
+      im.style.cssText = `left:${(SLOT[slot]+v.dx)*100}%;top:${v.y*100}%;height:${v.h*168.3/1080}%`;
+      el.chars.append(im);
+    }
+    im.classList.toggle('dim', c !== d.noi);
+  }
+  for (const im of [...el.chars.children]) if (!keep.has(im.dataset.k)) im.remove();
+}
+function stop(){ clearInterval(typing); clearTimeout(timer); typing = 0; }
+function done(){
+  clearInterval(typing); typing = 0; el.text.textContent = full; el.next.hidden = false;
+  const d = dong[i];
+  if (d.chon){ setSkip(false); showChoices(d.chon); return; }
+  if (skip) timer = setTimeout(next, 60);
+  else if (auto) timer = setTimeout(next, 1100 + full.length * 70);
+}
+function show(n, addLog = true){
+  stop(); i = n; const d = dong[n]; el.choices.replaceChildren();
+  setBg(d.b); setChars(d);
+  el.mono.style.display = d.giua ? 'flex' : 'none'; el.box.hidden = !!d.giua;
+  const s = document.createElement('span'); s.textContent = d.n || ''; el.name.replaceChildren(s);
+  full = d.t; store.set('auto', {id:d.id});
+  if (addLog) log.push(n);
+  if (d.giua) el.mono.textContent = d.t;
+  if (skip || d.giua) return done();
+  let k = 0; const ch = [...full]; el.text.textContent = ''; el.next.hidden = true;
+  typing = setInterval(() => { el.text.textContent = ch.slice(0, ++k).join(''); if (k >= ch.length) done(); }, 28);
+}
+function showChoices(list){
+  el.choices.replaceChildren(...list.map(c => { const b = document.createElement('button'); b.textContent = c.t; b.onclick = e => { e.stopPropagation(); show(at(c.toi)); }; return b; }));
+}
+function next(){
+  if (!playing || el.panel.style.display === 'flex') return;
+  if (typing) return done();
+  if (dong[i].chon) return;
+  if (i + 1 >= dong.length){ setSkip(false); setAuto(false); return menu(); }
+  show(i + 1);
+}
+function setAuto(v){ auto = v; $('[data-a=auto]').classList.toggle('on', v); }
+function setSkip(v){ skip = v; $('[data-a=skip]').classList.toggle('on', v); }
+function play(n){ closePanel(); playing = true; log = []; el.title.style.display = 'none'; el.bar.hidden = false; show(n); }
+function menu(){ stop(); setAuto(false); setSkip(false); playing = false; el.title.style.display = 'flex'; el.bar.hidden = true; $('[data-a=continue]').disabled = !store.get('auto'); $('[data-a=continue]').hidden = !store.get('auto'); }
+function openPanel(t, grid){ stop(); setAuto(false); setSkip(false); if (playing && full) done(); el.panel.style.display = 'flex'; el.panel.querySelector('h2').textContent = t; el.list.className = grid ? 'grid' : ''; el.list.replaceChildren(); el.list.scrollTop = 0; }
+function closePanel(){ el.panel.style.display = 'none'; }
+function item(t, sub, fn){ const b = document.createElement('button'), s = document.createElement('small'); b.append(t); s.textContent = sub; b.append(s); b.onclick = fn; el.list.append(b); }
+const chapOf = n => { let k = 0; chuong.forEach((c, j) => { if (at(c.tu) <= n) k = j; }); return k; };
+function slots(save){
+  openPanel(save ? 'Lưu' : 'Tải bản lưu', true);
+  for (let k = 1; k <= 12; k++){
+    const v = store.get('luu' + k), n = v ? at(v.id) : -1;
+    item(`${k}. ${n < 0 ? 'Trống' : chuong[chapOf(n)].ten}`, n < 0 ? '' : `${v.luc} · ${dong[n].t.slice(0, 22)}`, () => {
+      if (save){ store.set('luu' + k, {id: dong[i].id, luc: new Date().toLocaleString('vi-VN')}); slots(true); }
+      else if (n >= 0) play(n);
+    });
+  }
+}
+const act = {
+  start: () => play(0),
+  continue: () => { const n = at((store.get('auto') || {}).id); play(Math.max(0, n)); },
+  chapters: () => { openPanel('Danh sách chương', true); chuong.forEach((c, k) => item(`${k + 1}. ${c.ten}`, '', () => play(at(c.tu)))); },
+  log: () => { openPanel('Nhật ký'); for (const n of log.slice(-300)){ const p = document.createElement('p'), b = document.createElement('b'); b.textContent = dong[n].n || ''; if (dong[n].n) p.append(b); p.append(dong[n].t); el.list.append(p); } el.list.scrollTop = el.list.scrollHeight; },
+  auto: () => { setSkip(false); setAuto(!auto); if (auto && !typing) done(); else if (!auto) clearTimeout(timer); },
+  skip: () => { setAuto(false); setSkip(!skip); if (skip) done(); else clearTimeout(timer); },
+  save: () => slots(true), load: () => slots(false), menu, close: closePanel,
+  full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {})
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) { if (b.dataset.a) { act[b.dataset.a](); b.blur(); } return; }
+  if (e.target.closest('#title,#panel')) return;
+  setSkip(false); next();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') return closePanel();
+  if (e.target.tagName === 'BUTTON') return;
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) { setSkip(false); next(); } }
+});
+menu();
+})();
