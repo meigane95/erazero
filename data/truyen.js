@@ -15,7 +15,7 @@ const TRUYEN = {
 {"ten":"Hạ tầng thành phố","tu":"d0617"},
 {"ten":"Lựa chọn của Kiana","tu":"d0693"},
 {"ten":"Đêm trước tận thế","tu":"d0754"},
-{"ten":"Buổi sáng ở Siêu Điện Xã","tu":"d0771"},
+{"ten":"Buổi sáng ở ME Corp","tu":"d0771"},
 {"ten":"Đồng đội mới","tu":"d0840"},
 {"ten":"Vị khách không mời","tu":"d0868"},
 {"ten":"Nhiệm vụ điều tra","tu":"d0915"},
