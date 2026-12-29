@@ -3,7 +3,7 @@ const GIOI_THIEU = [
 ["Cốt truyện", "Năm 2044, thảm họa Honkai đã phá hủy 87% đất liền trên Trái Đất. Nhân loại xóa bỏ ranh giới quốc gia, lập nên Liên Hợp Nhân và cầm cự suốt hai mươi năm nhờ vũ khí tối thượng Binh Thần của ME Corp."],
 ["", "Tại thành phố Trường Không, một cô gái không tên được đưa đến ME Corp làm vật thí nghiệm. Tiến sĩ Mei đặt tên cho cô là Kiana. Từ đó, Kiana bắt đầu tìm hiểu thế giới bên ngoài và đi tìm lý do để sống."],
 ["Tác phẩm", "Era ZERO (归零纪元) là phần truyện của Houkai Gakuen 2, do miHoYo phát triển."],
-["Bản web này", "Bản fan làm, phi thương mại, đọc thẳng trên trình duyệt. Truyện có 29 chương; tên chương do người làm web đặt. Lời thoại hiện là tiếng Trung, chép lại từ video nên có thể còn sai sót. Nền của nhiều cảnh đang là màu tạm."],
+["Bản web này", "Đọc thẳng trên trình duyệt. Truyện có 29 chương; tên chương do người làm web đặt. Lời thoại hiện là tiếng Trung, chép lại từ video nên có thể còn sai sót. Nền của nhiều cảnh đang là màu tạm."],
 ["Cách đọc", "Bấm vào màn hình, phím cách, Enter hoặc mũi tên phải để sang câu tiếp theo. Truyện tự nhớ chỗ đang đọc, ngoài ra có 12 ô lưu. Bản lưu nằm trong trình duyệt của bạn."],
 ["Bản quyền", "Nhân vật, hình ảnh và cốt truyện © miHoYo."]
 ];

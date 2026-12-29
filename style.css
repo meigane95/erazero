@@ -33,7 +33,7 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 #title h1 img{width:100%;height:auto}
 #title nav{display:grid;grid-template-columns:1fr 1fr;gap:1em}
 #title nav button{font-size:1.7em;padding:.6em 1.6em;min-width:12em}
-#title p{font-size:1.15em;color:#c3cfd3}
+#title p{text-align:right;line-height:1.5;font-size:1.15em;color:#c3cfd3}
 #panel{color-scheme:dark;position:absolute;inset:0;display:none;flex-direction:column;background:rgba(9,14,16,.96);cursor:default}
 #panel header{display:flex;justify-content:space-between;align-items:center;padding:1.4em 4em}
 #panel h2{font-size:2.2em;font-weight:600}
