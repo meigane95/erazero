@@ -1,5 +1,6 @@
 (() => {
 const {nhanVat, chuong, dong} = TRUYEN, $ = s => document.querySelector(s);
+const titleBg = $('#titlebg');
 const el = {bg:$('#bg'), chars:$('#chars'), mono:$('#mono'), box:$('#box'), name:$('#name'), text:$('#text'), next:$('#next'), choices:$('#choices'), bar:$('#bar'), title:$('#title'), panel:$('#panel'), list:$('#list')};
 const SLOT = {L:.31, C:.5, R:.69}, KEY = 'erazero-';
 const store = {get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch{return null}}, set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}}};
@@ -57,8 +58,8 @@ function next(){
 }
 function setAuto(v){ auto = v; $('[data-a=auto]').classList.toggle('on', v); }
 function setSkip(v){ skip = v; $('[data-a=skip]').classList.toggle('on', v); }
-function play(n){ closePanel(); playing = true; log = []; el.title.style.display = 'none'; el.bar.hidden = false; show(n); }
-function menu(){ stop(); setAuto(false); setSkip(false); playing = false; el.title.style.display = 'flex'; el.bar.hidden = true; $('[data-a=continue]').disabled = !store.get('auto'); $('[data-a=continue]').hidden = !store.get('auto'); }
+function play(n){ closePanel(); playing = true; log = []; el.title.style.display = 'none'; titleBg.pause(); el.bar.hidden = false; show(n); }
+function menu(){ stop(); setAuto(false); setSkip(false); playing = false; el.title.style.display = 'flex'; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) titleBg.play().catch(() => {}); el.bar.hidden = true; $('[data-a=continue]').disabled = !store.get('auto'); $('[data-a=continue]').hidden = !store.get('auto'); }
 function openPanel(t, grid){ stop(); setAuto(false); setSkip(false); if (playing && full) done(); el.panel.style.display = 'flex'; el.panel.querySelector('h2').textContent = t; el.list.className = grid ? 'grid' : ''; el.list.replaceChildren(); el.list.scrollTop = 0; }
 function closePanel(){ el.panel.style.display = 'none'; }
 function item(t, sub, fn){ const b = document.createElement('button'), s = document.createElement('small'); b.append(t); s.textContent = sub; b.append(s); b.onclick = fn; el.list.append(b); }
