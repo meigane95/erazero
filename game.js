@@ -74,7 +74,24 @@ function slots(save){
     });
   }
 }
+const tag = (t, s, c) => { const e = document.createElement(t); e.textContent = s || ''; if (c) e.className = c; return e; };
+function about(){
+  openPanel('Giới thiệu'); el.list.className = 'about';
+  for (const [h, t] of GIOI_THIEU){ if (h) el.list.append(tag('h3', h)); el.list.append(tag('p', t)); }
+}
+function cast(){
+  openPanel('Nhân vật'); el.list.className = 'cast';
+  const names = tag('div', '', 'names'), pic = tag('div', '', 'pic'), info = tag('div', '', 'info'), im = new Image(); pic.append(im);
+  const pick = (h, b) => {
+    names.querySelector('.on')?.classList.remove('on'); b.classList.add('on');
+    im.src = 'images/nhan-vat/' + nhanVat[h.ma].anh; im.alt = h.ten;
+    info.replaceChildren(tag('h3', h.ten), tag('small', h.goc), tag('p', h.vai, 'role'), tag('p', h.mota)); info.scrollTop = 0;
+  };
+  for (const h of HO_SO){ const b = tag('button', h.ten); b.onclick = () => pick(h, b); names.append(b); }
+  el.list.append(names, pic, info); pick(HO_SO[0], names.firstChild);
+}
 const act = {
+  about, cast,
   start: () => play(0),
   continue: () => { const n = at((store.get('auto') || {}).id); play(Math.max(0, n)); },
   chapters: () => { openPanel('Danh sách chương', true); chuong.forEach((c, k) => item(`${k + 1}. ${c.ten}`, '', () => play(at(c.tu)))); },

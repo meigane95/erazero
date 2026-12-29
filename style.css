@@ -25,7 +25,7 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 #choices{position:absolute;right:7%;top:46%;width:31%;display:flex;flex-direction:column;gap:1.6em}
 #choices button{padding:.45em 1em;background:#f3f3f1;color:#222;text-align:left;font-size:1.6em;font-weight:600}
 #choices button:hover,#choices button:focus-visible{background:#ffd98f;color:#222}
-#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:1.4em;padding:0 3.5em 2.4em;background:#0b1216;cursor:default}
+#title{isolation:isolate;position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:1.4em;padding:0 3.5em 2.4em;background:#0b1216;cursor:default}
 #titlebg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #title::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 62% 75% at 100% 100%,rgba(6,9,18,.88),rgba(6,9,18,.6) 50%,transparent);pointer-events:none}
 #title nav,#title p{position:relative;z-index:2;text-shadow:0 .05em .35em rgba(0,0,0,.7)}
@@ -34,7 +34,7 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 #title nav{display:grid;grid-template-columns:1fr 1fr;gap:1em}
 #title nav button{font-size:1.7em;padding:.6em 1.6em;min-width:12em}
 #title p{font-size:1.15em;color:#c3cfd3}
-#panel{position:absolute;inset:0;display:none;flex-direction:column;background:rgba(9,14,16,.96);cursor:default}
+#panel{color-scheme:dark;position:absolute;inset:0;display:none;flex-direction:column;background:rgba(9,14,16,.96);cursor:default}
 #panel header{display:flex;justify-content:space-between;align-items:center;padding:1.4em 4em}
 #panel h2{font-size:2.2em;font-weight:600}
 #panel header button{font-size:1.6em;width:2.2em;height:2.2em}
@@ -42,8 +42,23 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 #list.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;align-content:start}
 #list.grid button{font-size:1.45em;padding:.7em 1em;text-align:left;min-height:3.6em}
 #list.grid small{display:block;color:#9fb0b5;font-size:.8em;margin-top:.2em}
+#title nav button[hidden]+button{grid-column:1/-1}
 #list p{font-size:1.5em;line-height:1.55;margin-bottom:.5em}
 #list b{color:#f0b85c;margin-right:.8em}
-@media (max-width:900px){#bar button{font-size:1.5em}#title p{font-size:1.5em}#title nav button,#list.grid button{font-size:1.9em}#text,#name span{font-size:1.85em}#text{line-height:1.42}}
+#list h3{font-size:1.9em;font-weight:600;color:#f0b85c;margin:.7em 0 .3em}
+#list.about{padding:0 14em 3em}
+#list.about h3:first-child{margin-top:0}
+#list.cast{display:grid;grid-template-columns:20em 32em 1fr;gap:2em;overflow:hidden}
+#list.cast>*{min-height:0}
+.names{display:flex;flex-direction:column;gap:.45em;overflow-y:auto}
+.names button{flex:none;font-size:1.4em;padding:.36em .9em;text-align:left}
+.names .on{background:#b9822c;color:#fff}
+.pic{display:flex;align-items:center;justify-content:center}
+.pic img{width:100%;height:100%;object-fit:contain}
+.info{overflow-y:auto;align-self:center;max-height:100%}
+.info h3{font-size:3em!important;margin:0!important}
+.info small{font-size:1.5em;color:#9fb0b5}
+#list .role{color:#6fd3e6;margin:.8em 0}
+@media (max-width:900px){#list p{font-size:1.9em}.names button{font-size:1.75em}#bar button{font-size:1.5em}#title p{font-size:1.5em}#title nav button,#list.grid button{font-size:1.9em}#text,#name span{font-size:1.85em}#text{line-height:1.42}}
 @media (orientation:portrait){#stage{margin-top:20vh}#title nav button{font-size:2.6em}#title p{font-size:2em}#bar button{font-size:1.9em}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
