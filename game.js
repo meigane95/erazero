@@ -10,8 +10,10 @@ let i = 0, typing = 0, full = '', auto = false, skip = false, timer = 0, log = [
 function setBg(id){
   if (id === curBg) return; curBg = id; $('#stage').classList.toggle('cg', id.startsWith('cg'));
   const n = NEN[id] || {};
-  el.bg.style.background = n.anh ? `#000 url("${n.anh}") center/cover` : (n.mau || '#000');
+  el.bg.style.background = n.anh ? `url("${n.anh}") center/cover, ${n.mau || '#000'}` : (n.mau || '#000');
 }
+// Tải trước ảnh của cảnh kế tiếp để lúc đổi cảnh không bị chớp
+function preload(n){ for (let k = n + 1; k < n + 20 && k < dong.length; k++){ const a = dong[k].b !== dong[n].b && NEN[dong[k].b]?.anh; if (a){ new Image().src = a; return; } } }
 function setChars(d){
   const want = d.s || [], keep = new Set();
   for (const [c, slot] of want){
@@ -36,7 +38,7 @@ function done(){
 }
 function show(n, addLog = true){
   stop(); i = n; const d = dong[n]; el.choices.replaceChildren();
-  setBg(d.b); setChars(d);
+  setBg(d.b); setChars(d); preload(n);
   el.mono.style.display = d.giua ? 'flex' : 'none'; el.box.hidden = !!d.giua;
   const s = document.createElement('span'); s.textContent = d.n || ''; el.name.replaceChildren(s);
   full = d.t; store.set('auto', {id:d.id});
