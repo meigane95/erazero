@@ -38,7 +38,7 @@ function done(){
 }
 function show(n, addLog = true){
   stop(); i = n; const d = dong[n]; el.choices.replaceChildren();
-  setBg(d.b); setChars(d); preload(n);
+  setBg(d.b); setChars(d); preload(n); track(n);
   el.mono.style.display = d.giua ? 'flex' : 'none'; el.box.hidden = !!d.giua;
   const s = document.createElement('span'); s.textContent = d.n || ''; el.name.replaceChildren(s);
   full = d.t; store.set('auto', {id:d.id});
@@ -61,7 +61,7 @@ function next(){
 function setAuto(v){ auto = v; $('[data-a=auto]').classList.toggle('on', v); }
 function setSkip(v){ skip = v; $('[data-a=skip]').classList.toggle('on', v); }
 function play(n){ closePanel(); playing = true; log = []; el.title.style.display = 'none'; titleBg.pause(); el.bar.hidden = false; show(n); }
-function menu(){ stop(); setAuto(false); setSkip(false); playing = false; el.title.style.display = 'flex'; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) titleBg.play().catch(() => {}); el.bar.hidden = true; $('[data-a=continue]').disabled = !store.get('auto'); $('[data-a=continue]').hidden = !store.get('auto'); }
+function menu(){ stop(); track(-1); setAuto(false); setSkip(false); playing = false; el.title.style.display = 'flex'; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) titleBg.play().catch(() => {}); el.bar.hidden = true; $('[data-a=continue]').disabled = !store.get('auto'); $('[data-a=continue]').hidden = !store.get('auto'); }
 function openPanel(t, grid){ back = null; el.panel.classList.remove('full'); stop(); setAuto(false); setSkip(false); if (playing && full) done(); el.panel.style.display = 'flex'; el.panel.querySelector('h2').textContent = t; el.list.className = grid ? 'grid' : ''; el.list.replaceChildren(); el.list.scrollTop = 0; }
 function closePanel(){ back = null; el.panel.style.display = 'none'; }
 function item(t, sub, fn){ const b = document.createElement('button'), s = document.createElement('small'); b.append(t); s.textContent = sub; b.append(s); b.onclick = fn; el.list.append(b); }
@@ -100,11 +100,26 @@ function faction(p){
 }
 function goBack(){ if (back) back(); else closePanel(); }
 // Nhạc nền: trình duyệt chỉ cho phát sau lần bấm đầu tiên. Lựa chọn bật/tắt được nhớ lại.
-const bgm = $('#bgm'); bgm.volume = .5;
+const VOL = .5, mainBgm = $('#bgm'); let bgm = mainBgm; mainBgm.volume = VOL;
+const scenes = NHAC.map(m => ({m, a: at(m.tu), b: at(m.den), el: null}));
 const bgmWanted = () => store.get('nhac') !== false;
 function bgmIcon(){ document.querySelectorAll('.bgm').forEach(b => { b.classList.toggle('on', !bgm.paused); b.setAttribute('aria-pressed', !bgm.paused); }); }
 function bgmStart(){ if (bgmWanted() && bgm.paused && !document.hidden) bgm.play().catch(() => {}); }
-bgm.addEventListener('play', bgmIcon); bgm.addEventListener('pause', bgmIcon);
+function watch(x){ x.addEventListener('play', bgmIcon); x.addEventListener('pause', bgmIcon); }
+watch(mainBgm);
+function sceneAudio(c){ if (!c.el){ c.el = new Audio(c.m.file); c.el.loop = true; c.el.preload = 'auto'; watch(c.el); } return c.el; }
+function fade(x, to, ms, end){ clearInterval(x.fade); const from = x.volume, t0 = Date.now(); x.fade = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / ms); x.volume = from + (to - from) * k; if (k === 1){ clearInterval(x.fade); end?.(); } }, 40); }
+// Đổi nhạc theo câu đang đọc; n = -1 là ở menu
+function track(n){
+  const c = scenes.find(c => n >= c.a && n <= c.b), soon = scenes.find(c => n >= 0 && n < c.a && c.a - n < 15);
+  if (soon) sceneAudio(soon);
+  const next = c ? sceneAudio(c) : mainBgm; if (next === bgm) return;
+  const old = bgm, on = !old.paused; bgm = next;
+  fade(old, 0, 900, () => old.pause());
+  if (c) next.currentTime = c.m.batDau || 0;
+  next.volume = 0; fade(next, VOL, 1200);
+  if (on) bgmStart(); bgmIcon();
+}
 document.addEventListener('visibilitychange', () => document.hidden ? bgm.pause() : bgmStart());
 const act = {
   bgm: () => { const on = bgm.paused; store.set('nhac', on); if (on) bgmStart(); else bgm.pause(); },
