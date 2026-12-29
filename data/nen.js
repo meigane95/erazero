@@ -12,7 +12,7 @@ const NEN = {
 "van-phong": {ten: "Văn phòng chủ tịch", mau: "linear-gradient(#17617a,#0a2538)"},
 "can-cu": {ten: "Căn cứ ở vùng nhiệm vụ", mau: "linear-gradient(#7294b8,#4d4a52)"},
 "vung-honkai": {ten: "Vùng Honkai / hoang dã", mau: "linear-gradient(#56605d,#3a2a2c)"},
-"hoi-truong": {ten: "Phòng họp Nhân Hợp Liên", mau: "linear-gradient(#26306a,#0e1026)"},
+"hoi-truong": {ten: "Phòng họp Liên Hợp Nhân", mau: "linear-gradient(#26306a,#0e1026)"},
 "thanh-pho-dem": {ten: "Thành phố Trường Không, ban đêm", mau: "linear-gradient(#0b1f5a,#1c4f94)"},
 "ha-tang-dem": {ten: "Hạ tầng thành phố, ban đêm", mau: "linear-gradient(#0c1420,#17324a)"},
 "hem-neon": {ten: "Hẻm neon / chợ đen", mau: "linear-gradient(#36204f,#0e1d2d)"},

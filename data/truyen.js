@@ -9,7 +9,7 @@ const TRUYEN = {
 {"ten":"Vùng Honkai","tu":"d0228"},
 {"ten":"Luật Giả","tu":"d0305"},
 {"ten":"Lý do để sống","tu":"d0360"},
-{"ten":"Cuộc họp của Nhân Hợp Liên","tu":"d0400"},
+{"ten":"Cuộc họp của Liên Hợp Nhân","tu":"d0400"},
 {"ten":"Dạo phố đêm","tu":"d0471"},
 {"ten":"Vụ nổ trên cầu cao tốc","tu":"d0545"},
 {"ten":"Hạ tầng thành phố","tu":"d0617"},
