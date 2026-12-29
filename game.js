@@ -97,7 +97,15 @@ function faction(p){
   side.append(...bs); el.list.append(im, side, info); pick(p.nguoi[0], bs[0]);
 }
 function goBack(){ if (back) back(); else closePanel(); }
+// Nhạc nền: trình duyệt chỉ cho phát sau lần bấm đầu tiên. Lựa chọn bật/tắt được nhớ lại.
+const bgm = $('#bgm'); bgm.volume = .5;
+const bgmWanted = () => store.get('nhac') !== false;
+function bgmIcon(){ document.querySelectorAll('.bgm').forEach(b => { b.classList.toggle('on', !bgm.paused); b.setAttribute('aria-pressed', !bgm.paused); }); }
+function bgmStart(){ if (bgmWanted() && bgm.paused && !document.hidden) bgm.play().catch(() => {}); }
+bgm.addEventListener('play', bgmIcon); bgm.addEventListener('pause', bgmIcon);
+document.addEventListener('visibilitychange', () => document.hidden ? bgm.pause() : bgmStart());
 const act = {
+  bgm: () => { const on = bgm.paused; store.set('nhac', on); if (on) bgmStart(); else bgm.pause(); },
   about, cast,
   start: () => play(0),
   continue: () => { const n = at((store.get('auto') || {}).id); play(Math.max(0, n)); },
@@ -109,15 +117,17 @@ const act = {
   full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {})
 };
 document.addEventListener('click', e => {
+  if (!e.target.closest('.bgm')) bgmStart();
   const b = e.target.closest('button');
   if (b) { if (b.dataset.a) { act[b.dataset.a](); b.blur(); } return; }
   if (e.target.closest('#title,#panel')) return;
   setSkip(false); next();
 });
 document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' && e.target.tagName !== 'BUTTON') bgmStart();
   if (e.key === 'Escape') return goBack();
   if (e.target.tagName === 'BUTTON') return;
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) { setSkip(false); next(); } }
 });
-menu();
+menu(); bgmStart();
 })();

@@ -6,9 +6,10 @@
 <title>Era ZERO</title>
 <meta name="description" content="Era ZERO: visual novel đọc trên trình duyệt.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
+<audio id="bgm" src="audio/nhac-nen.mp3" loop preload="none"></audio>
 <div id="stage">
   <div id="bg"></div>
   <div id="chars"></div>
@@ -16,11 +17,13 @@
   <div id="box"><div id="name"></div><div id="text" aria-live="polite"></div><div id="next">▼</div></div>
   <div id="choices"></div>
   <div id="bar">
+    <button data-a="bgm" class="bgm" aria-label="Bật tắt nhạc" title="Bật tắt nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.2A3.6 3.6 0 1 0 11 17.4V7.5l8-1.8v6.5a3.6 3.6 0 1 0 2 3.2V.8z" transform="translate(-.6 1.2)"/><path class="gach" d="M3 3 21 21"/></svg></button>
     <button data-a="log">Nhật ký</button><button data-a="auto">Tự động</button><button data-a="skip">Tua</button>
     <button data-a="save">Lưu</button><button data-a="load">Tải</button><button data-a="full">Toàn màn hình</button><button data-a="menu">Menu</button>
   </div>
   <div id="title">
     <video id="titlebg" src="images/menu/menu.mp4" poster="images/menu/menu.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <button data-a="bgm" class="bgm" aria-label="Bật tắt nhạc" title="Bật tắt nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.2A3.6 3.6 0 1 0 11 17.4V7.5l8-1.8v6.5a3.6 3.6 0 1 0 2 3.2V.8z" transform="translate(-.6 1.2)"/><path class="gach" d="M3 3 21 21"/></svg></button>
     <h1><img src="images/menu/logo.png" width="412" height="271" alt="Era ZERO"></h1>
     <nav>
       <button data-a="continue">Đọc tiếp</button><button data-a="start">Bắt đầu</button>
@@ -34,6 +37,6 @@
 <script src="data/nen.js?v=3"></script>
 <script src="data/truyen.js?v=3"></script>
 <script src="data/gioi-thieu.js?v=6"></script>
-<script src="game.js?v=4"></script>
+<script src="game.js?v=5"></script>
 </body>
 </html>
