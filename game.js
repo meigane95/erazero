@@ -5,7 +5,7 @@ const el = {bg:$('#bg'), chars:$('#chars'), mono:$('#mono'), box:$('#box'), name
 const SLOT = {L:.31, C:.5, R:.69}, KEY = 'erazero-';
 const store = {get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch{return null}}, set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}}};
 const at = id => dong.findIndex(d => d.id === id);
-let i = 0, typing = 0, full = '', auto = false, skip = false, timer = 0, log = [], playing = false, curBg = '';
+let i = 0, typing = 0, full = '', auto = false, skip = false, timer = 0, log = [], playing = false, curBg = '', back = null;
 
 function setBg(id){
   if (id === curBg) return; curBg = id; $('#stage').classList.toggle('cg', id.startsWith('cg'));
@@ -60,8 +60,8 @@ function setAuto(v){ auto = v; $('[data-a=auto]').classList.toggle('on', v); }
 function setSkip(v){ skip = v; $('[data-a=skip]').classList.toggle('on', v); }
 function play(n){ closePanel(); playing = true; log = []; el.title.style.display = 'none'; titleBg.pause(); el.bar.hidden = false; show(n); }
 function menu(){ stop(); setAuto(false); setSkip(false); playing = false; el.title.style.display = 'flex'; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) titleBg.play().catch(() => {}); el.bar.hidden = true; $('[data-a=continue]').disabled = !store.get('auto'); $('[data-a=continue]').hidden = !store.get('auto'); }
-function openPanel(t, grid){ stop(); setAuto(false); setSkip(false); if (playing && full) done(); el.panel.style.display = 'flex'; el.panel.querySelector('h2').textContent = t; el.list.className = grid ? 'grid' : ''; el.list.replaceChildren(); el.list.scrollTop = 0; }
-function closePanel(){ el.panel.style.display = 'none'; }
+function openPanel(t, grid){ back = null; el.panel.classList.remove('full'); stop(); setAuto(false); setSkip(false); if (playing && full) done(); el.panel.style.display = 'flex'; el.panel.querySelector('h2').textContent = t; el.list.className = grid ? 'grid' : ''; el.list.replaceChildren(); el.list.scrollTop = 0; }
+function closePanel(){ back = null; el.panel.style.display = 'none'; }
 function item(t, sub, fn){ const b = document.createElement('button'), s = document.createElement('small'); b.append(t); s.textContent = sub; b.append(s); b.onclick = fn; el.list.append(b); }
 const chapOf = n => { let k = 0; chuong.forEach((c, j) => { if (at(c.tu) <= n) k = j; }); return k; };
 function slots(save){
@@ -80,16 +80,23 @@ function about(){
   for (const [h, t] of GIOI_THIEU){ if (h) el.list.append(tag('h3', h)); el.list.append(tag('p', t)); }
 }
 function cast(){
-  openPanel('Nhân vật'); el.list.className = 'cast';
-  const names = tag('div', '', 'names'), pic = tag('div', '', 'pic'), info = tag('div', '', 'info'), im = new Image(); pic.append(im);
-  const pick = (h, b) => {
-    names.querySelector('.on')?.classList.remove('on'); b.classList.add('on');
-    im.src = 'images/nhan-vat/' + nhanVat[h.ma].anh; im.alt = h.ten;
-    info.replaceChildren(tag('h3', h.ten), tag('small', h.goc), tag('p', h.vai, 'role'), tag('p', h.mota)); info.scrollTop = 0;
-  };
-  for (const h of HO_SO){ const b = tag('button', h.ten); b.onclick = () => pick(h, b); names.append(b); }
-  el.list.append(names, pic, info); pick(HO_SO[0], names.firstChild);
+  openPanel('Nhân vật'); el.panel.classList.add('full'); el.list.className = 'map';
+  for (const p of PHE){ const b = tag('button', p.ten, 'pin'); b.style.cssText = `left:${p.x}%;top:${p.y}%`; b.onclick = () => faction(p); el.list.append(b); }
 }
+function faction(p){
+  openPanel(''); el.panel.classList.add('full'); el.list.className = 'fac'; back = cast;
+  const side = tag('div', '', 'side'), info = tag('div', '', 'info'), im = new Image(); im.className = 'pic';
+  side.append(tag('h3', p.ten), tag('small', p.goc));
+  if (p.pv){ const v = tag('a', '▶ Xem PV', 'pv'); v.href = p.pv; v.target = '_blank'; v.rel = 'noopener'; side.append(v); }
+  const pick = (h, b) => {
+    side.querySelector('.on')?.classList.remove('on'); b.classList.add('on');
+    im.src = 'images/nhan-vat/' + nhanVat[h.ma].anh; im.alt = h.ten;
+    info.replaceChildren(tag('h3', h.ten), tag('small', h.goc), ...h.mota.map(t => tag('p', t))); info.scrollTop = 0;
+  };
+  const bs = p.nguoi.map(h => { const b = tag('button', h.ten); b.onclick = () => pick(h, b); return b; });
+  side.append(...bs); el.list.append(im, side, info); pick(p.nguoi[0], bs[0]);
+}
+function goBack(){ if (back) back(); else closePanel(); }
 const act = {
   about, cast,
   start: () => play(0),
@@ -98,7 +105,7 @@ const act = {
   log: () => { openPanel('Nhật ký'); for (const n of log.slice(-300)){ const p = document.createElement('p'), b = document.createElement('b'); b.textContent = dong[n].n || ''; if (dong[n].n) p.append(b); p.append(dong[n].t); el.list.append(p); } el.list.scrollTop = el.list.scrollHeight; },
   auto: () => { setSkip(false); setAuto(!auto); if (auto && !typing) done(); else if (!auto) clearTimeout(timer); },
   skip: () => { setAuto(false); setSkip(!skip); if (skip) done(); else clearTimeout(timer); },
-  save: () => slots(true), load: () => slots(false), menu, close: closePanel,
+  save: () => slots(true), load: () => slots(false), menu, close: goBack,
   full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {})
 };
 document.addEventListener('click', e => {
@@ -108,7 +115,7 @@ document.addEventListener('click', e => {
   setSkip(false); next();
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') return closePanel();
+  if (e.key === 'Escape') return goBack();
   if (e.target.tagName === 'BUTTON') return;
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) { setSkip(false); next(); } }
 });
