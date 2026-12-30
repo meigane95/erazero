@@ -94,7 +94,7 @@ function faction(p){
   if (p.pv){ const v = tag('a', '▶ Xem PV', 'pv'); v.href = p.pv; v.target = '_blank'; v.rel = 'noopener'; side.append(v); }
   const pick = (h, b) => {
     side.querySelector('.on')?.classList.remove('on'); b.classList.add('on');
-    im.src = 'images/nhan-vat/' + nhanVat[h.ma].anh; im.alt = h.ten;
+    im.src = 'images/nhan-vat/' + (h.anh || nhanVat[h.ma].anh); im.classList.toggle('the', !!h.anh); im.alt = h.ten;
     info.replaceChildren(tag('h3', h.ten), tag('small', h.goc), ...h.mota.map(t => tag('p', t))); info.scrollTop = 0;
   };
   const bs = p.nguoi.map(h => { const b = tag('button', h.ten); b.onclick = () => pick(h, b); return b; });

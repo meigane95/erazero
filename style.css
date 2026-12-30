@@ -65,6 +65,7 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 .pin:hover,.pin:focus-visible{background:#b9822c;color:#fff}
 #list.fac::before{content:"";position:absolute;inset:0;background:rgba(22,24,28,.88)}
 .fac .pic{position:absolute;left:23%;top:4%;width:42%;height:94%;object-fit:contain}
+.fac .pic.the{left:34%;top:24%;width:auto;height:52%;clip-path:polygon(16% 0,100% 0,100% 87%,84% 100%,0 100%,0 13%)}
 .side{position:absolute;left:5%;top:15%;bottom:4%;width:21em;display:flex;flex-direction:column;gap:.7em;overflow-y:auto}
 #list .side h3{font-size:2.5em;line-height:1.15;font-weight:800;font-style:italic;color:#fff;margin:0;text-shadow:.08em .08em 0 #1487b8}
 .side small,.info small{font-size:1.5em;color:#9fb0b5}
