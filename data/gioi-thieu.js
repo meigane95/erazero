@@ -24,7 +24,7 @@ const PHE = [
   {ma: "yssring", ten: "Yssring", goc: "伊瑟琳", mota: ["Nghiên cứu viên thực tập mới vào ME Corp, được mệnh danh là thiếu nữ thiên tài của Bắc Mỹ. Cô ngưỡng mộ Mei và nỗ lực để trở thành nhà khoa học vĩ đại như Mei.", "Bình thường cô u ám, lập dị, nhưng thỉnh thoảng lại nảy ra những ý tưởng và hành động kỳ lạ. Yssring hay chủ động trình bày ý kiến riêng với Mei, nên Mei cũng khá có hứng thú với cô."]},
   {ma: "kika", ten: "Kika", goc: "无色辉火", mota: ["Thành viên đội Valkyrie, tay súng bắn tỉa. Cô độc miệng, hay cãi nhau với Himeko và không ưa người mới, nhưng cứ gặp Mei là ngoan ngoãn hẳn vì rất ngưỡng mộ tiến sĩ."]}]},
 {ten: "Hạ tầng thành phố", goc: "下层区", x: 52, y: 47, nguoi: [
-  {ma: "melin", ten: "Melin", goc: "梅琳", mota: ["Thương nhân tình báo ung dung và bí hiểm, dường như biết hết mọi chuyện ở hạ tầng. Nguyên tắc của Melin là tiền trao cháo múc."]}]},
+  {ma: "melin", ten: "Merlin", goc: "梅琳", mota: ["Thương nhân tình báo ung dung và bí hiểm, dường như biết hết mọi chuyện ở hạ tầng. Nguyên tắc của Merlin là tiền trao cháo múc."]}]},
 {ten: "Vùng Honkai", goc: "崩坏区域", x: 24, y: 62, nguoi: [
   {ma: "co-be", ten: "Cô bé", goc: "女孩", mota: ["Cô bé đầy thương tích mà Kiana gặp trong nhiệm vụ đầu tiên. Cô bé tin tưởng và coi Kiana là người hùng của mình."]}]}
 ];
