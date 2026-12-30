@@ -6,7 +6,7 @@
 <title>Era ZERO</title>
 <meta name="description" content="Era ZERO: visual novel đọc trên trình duyệt.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <audio id="bgm" src="audio/nhac-nen.mp3" loop preload="none"></audio>
@@ -15,6 +15,7 @@
   <div id="chars"></div>
   <div id="mono"></div>
   <div id="box"><div id="name"></div><div id="text" aria-live="polite"></div><div id="next">▼</div></div>
+  <div id="so" aria-hidden="true"></div>
   <div id="choices"></div>
   <div id="bar">
     <button data-a="bgm" class="bgm" aria-label="Bật tắt nhạc" title="Bật tắt nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.2A3.6 3.6 0 1 0 11 17.4V7.5l8-1.8v6.5a3.6 3.6 0 1 0 2 3.2V.8z" transform="translate(-.6 1.2)"/><path class="gach" d="M3 3 21 21"/></svg></button>
@@ -35,9 +36,9 @@
   <div id="panel"><header><h2></h2><button data-a="close" aria-label="Đóng">✕</button></header><div id="list"></div></div>
 </div>
 <script src="data/nen.js?v=4"></script>
-<script src="data/truyen.js?v=4"></script>
+<script src="data/truyen.js?v=5"></script>
 <script src="data/gioi-thieu.js?v=8"></script>
 <script src="data/nhac.js?v=1"></script>
-<script src="game.js?v=7"></script>
+<script src="game.js?v=8"></script>
 </body>
 </html>

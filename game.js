@@ -1,7 +1,7 @@
 (() => {
 const {nhanVat, chuong, dong} = TRUYEN, $ = s => document.querySelector(s);
 const titleBg = $('#titlebg');
-const el = {bg:$('#bg'), chars:$('#chars'), mono:$('#mono'), box:$('#box'), name:$('#name'), text:$('#text'), next:$('#next'), choices:$('#choices'), bar:$('#bar'), title:$('#title'), panel:$('#panel'), list:$('#list')};
+const el = {bg:$('#bg'), chars:$('#chars'), mono:$('#mono'), box:$('#box'), name:$('#name'), text:$('#text'), next:$('#next'), so:$('#so'), choices:$('#choices'), bar:$('#bar'), title:$('#title'), panel:$('#panel'), list:$('#list')};
 const SLOT = {L:.31, C:.5, R:.69}, KEY = 'erazero-';
 const store = {get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch{return null}}, set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}}};
 const at = id => dong.findIndex(d => d.id === id);
@@ -32,7 +32,7 @@ function stop(){ clearInterval(typing); clearTimeout(timer); typing = 0; }
 function done(){
   clearInterval(typing); typing = 0; el.text.textContent = full; el.next.hidden = false;
   const d = dong[i];
-  if (d.chon){ setSkip(false); showChoices(d.chon); return; }
+  if (d.chon){ setSkip(false); if (d.chonSo) el.so.textContent = `${d.so} · ${d.chonSo}`; showChoices(d.chon); return; }
   if (skip) timer = setTimeout(next, 60);
   else if (auto) timer = setTimeout(next, 1100 + full.length * 70);
 }
@@ -41,7 +41,9 @@ function show(n, addLog = true){
   setBg(d.b); setChars(d); preload(n); track(n);
   el.mono.style.display = d.giua ? 'flex' : 'none'; el.box.hidden = !!d.giua;
   const s = document.createElement('span'); s.textContent = d.n || ''; el.name.replaceChildren(s);
-  full = d.t; store.set('auto', {id:d.id});
+  el.so.textContent = d.so;
+  full = d.t; el.text.classList.remove('dai'); el.text.textContent = full; el.text.classList.toggle('dai', el.text.scrollHeight > el.box.clientHeight);
+  store.set('auto', {id:d.id});
   if (addLog) log.push(n);
   if (d.giua) el.mono.textContent = d.t;
   if (skip || d.giua) return done();
@@ -127,7 +129,7 @@ const act = {
   start: () => play(0),
   continue: () => { const n = at((store.get('auto') || {}).id); play(Math.max(0, n)); },
   chapters: () => { openPanel('Danh sách chương', true); chuong.forEach((c, k) => item(`${k + 1}. ${c.ten}`, '', () => play(at(c.tu)))); },
-  log: () => { openPanel('Nhật ký'); for (const n of log.slice(-300)){ const p = document.createElement('p'), b = document.createElement('b'); b.textContent = dong[n].n || ''; if (dong[n].n) p.append(b); p.append(dong[n].t); el.list.append(p); } el.list.scrollTop = el.list.scrollHeight; },
+  log: () => { openPanel('Nhật ký'); for (const n of log.slice(-300)){ const p = document.createElement('p'), b = document.createElement('b'); b.textContent = dong[n].n || ''; if (dong[n].n) p.append(b); p.prepend(`${dong[n].so}. `); p.append(dong[n].t); el.list.append(p); } el.list.scrollTop = el.list.scrollHeight; },
   auto: () => { setSkip(false); setAuto(!auto); if (auto && !typing) done(); else if (!auto) clearTimeout(timer); },
   skip: () => { setAuto(false); setSkip(!skip); if (skip) done(); else clearTimeout(timer); },
   save: () => slots(true), load: () => slots(false), menu, close: goBack,
