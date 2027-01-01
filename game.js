@@ -2,7 +2,7 @@
 const {nhanVat, chuong, dong} = TRUYEN, $ = s => document.querySelector(s);
 const titleBg = $('#titlebg');
 const el = {bg:$('#bg'), chars:$('#chars'), mono:$('#mono'), box:$('#box'), name:$('#name'), text:$('#text'), next:$('#next'), so:$('#so'), choices:$('#choices'), bar:$('#bar'), title:$('#title'), panel:$('#panel'), list:$('#list')};
-const SLOT = {L:.31, C:.5, R:.69}, KEY = 'erazero-';
+const SLOT = {L:.3, C:.5, R:.7}, KEY = 'erazero-';
 const store = {get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch{return null}}, set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}}};
 const at = id => dong.findIndex(d => d.id === id);
 let i = 0, typing = 0, full = '', auto = false, skip = false, timer = 0, log = [], playing = false, curBg = '', back = null;
@@ -14,16 +14,20 @@ function setBg(id){
 }
 // Tải trước ảnh của cảnh kế tiếp để lúc đổi cảnh không bị chớp
 function preload(n){ for (let k = n + 1; k < n + 20 && k < dong.length; k++){ const a = dong[k].b !== dong[n].b && NEN[dong[k].b]?.anh; if (a){ new Image().src = a; return; } } }
+// s: [mã, chỗ đứng, số biểu cảm]; có số biểu cảm thì dùng file <mã>-<số>.webp
+const anhNV = (c, m) => 'images/nhan-vat/' + (m ? `${c}-${m}.webp` : nhanVat[c].anh);
+const daTai = new Map();
+function preChars(n){ for (let k = n + 1; k < n + 9 && k < dong.length; k++) for (const [c, , m] of dong[k].s || []){ const u = anhNV(c, m); if (!daTai.has(u)){ const im = new Image(); im.src = u; im.decode?.().catch(() => {}); daTai.set(u, im); } } }
 function setChars(d){
   const want = d.s || [], keep = new Set();
-  for (const [c, slot] of want){
-    const k = c + slot, v = nhanVat[c]; keep.add(k);
+  for (const [c, slot, m] of want){
+    const k = c + slot, v = nhanVat[c], u = anhNV(c, m); keep.add(k);
     let im = el.chars.querySelector(`[data-k="${k}"]`);
     if (!im){
-      im = new Image(); im.dataset.k = k; im.alt = ''; im.src = 'images/nhan-vat/' + v.anh;
+      im = new Image(); im.dataset.k = k; im.alt = ''; im.src = u;
       im.style.cssText = `left:${(SLOT[slot]+v.dx)*100}%;top:${v.y*100}%;height:${v.h*168.3/1080}%`;
       el.chars.append(im);
-    }
+    } else if (im.getAttribute('src') !== u) im.src = u;
     im.classList.toggle('dim', c !== d.noi);
   }
   for (const im of [...el.chars.children]) if (!keep.has(im.dataset.k)) im.remove();
@@ -38,7 +42,7 @@ function done(){
 }
 function show(n, addLog = true){
   stop(); i = n; const d = dong[n]; el.choices.replaceChildren();
-  setBg(d.b); setChars(d); preload(n); track(n);
+  setBg(d.b); setChars(d); preload(n); preChars(n); track(n);
   el.mono.style.display = d.giua ? 'flex' : 'none'; el.box.hidden = !!d.giua;
   const s = document.createElement('span'); s.textContent = d.n || ''; el.name.replaceChildren(s);
   el.so.textContent = d.so;
