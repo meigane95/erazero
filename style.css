@@ -11,7 +11,7 @@ body{font-family:"Segoe UI","Noto Sans","Microsoft YaHei","PingFang SC","Noto Sa
 #chars img.dim{filter:brightness(.38)}
 #mono{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:2em;font-weight:600;text-align:center;background:rgba(0,0,0,.55)}
 #box{position:absolute;left:4.2%;right:4.2%;top:78%;height:17.8%;background:rgba(16,22,22,.86);border:1px solid rgba(255,255,255,.1)}
-#name{position:absolute;left:-.7em;top:-2.6em;min-width:15.7em;height:2.7em;padding:0 1.6em 0 3.3em;line-height:2.6em;background:#111919;font-weight:700;white-space:nowrap}
+#name{position:absolute;left:-.7em;top:-2.6em;min-width:15.7em;height:2.7em;padding:0 2.7em;text-align:center;line-height:2.6em;background:#111919;font-weight:700;white-space:nowrap}
 #name::before{content:"";position:absolute;left:.4em;top:.5em;width:1.8em;height:1.6em;background:linear-gradient(135deg,transparent 25%,#6b4f22 25% 45%,transparent 45% 58%,#6b4f22 58% 78%,transparent 78%)}
 #name::after,#text{font-size:1.6em}
 #name span{font-size:1.6em}
