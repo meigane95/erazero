@@ -6,7 +6,7 @@
 <title>Era ZERO</title>
 <meta name="description" content="Era ZERO: visual novel đọc trên trình duyệt.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <audio id="bgm" src="audio/nhac-nen.mp3" loop preload="none"></audio>
@@ -30,15 +30,22 @@
       <button data-a="continue">Đọc tiếp</button><button data-a="start">Bắt đầu</button>
       <button data-a="chapters">Danh sách chương</button><button data-a="load">Tải bản lưu</button>
       <button data-a="about">Giới thiệu</button><button data-a="cast">Nhân vật</button>
+      <button data-a="manhua" class="rong">Manhua</button>
     </nav>
     <p>Thực hiện: Meigane &amp; Suitohomu no Kitsune<br>© miHoYo. All rights reserved.</p>
   </div>
   <div id="panel"><header><h2></h2><button data-a="close" aria-label="Đóng">✕</button></header><div id="list"></div></div>
 </div>
+<div id="doc" role="dialog" aria-modal="true" aria-labelledby="doc-ten" tabindex="-1" hidden>
+  <header><button data-a="docBack">← Danh sách</button><h2 id="doc-ten"></h2><span id="doc-pt" aria-hidden="true"></span></header>
+  <div id="trang"></div>
+  <footer></footer>
+</div>
 <script src="data/nen.js?v=4"></script>
-<script src="data/truyen.js?v=6"></script>
+<script src="data/truyen.js?v=7"></script>
 <script src="data/gioi-thieu.js?v=13"></script>
 <script src="data/nhac.js?v=1"></script>
-<script src="game.js?v=9"></script>
+<script src="data/manhua.js?v=1"></script>
+<script src="game.js?v=10"></script>
 </body>
 </html>

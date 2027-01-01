@@ -76,7 +76,22 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 .info{position:absolute;right:4%;top:17%;width:33%;max-height:78%;overflow-y:auto;padding:1.8em 2em;background:rgba(30,33,39,.82);border:1px solid rgba(255,255,255,.14)}
 #list .info h3{font-size:3em;line-height:1.2;color:#fff;margin:0}
 .info p{margin-top:.6em}
+/* Manhua */
+#title nav .rong{grid-column:1/-1}
+#list.truyen{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6em;align-content:start}
+#list.truyen button{display:flex;flex-direction:column;padding:0 0 1em;text-align:left;overflow:hidden}
+#list.truyen img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+#list.truyen span{font-size:1.7em;font-weight:600;padding:.6em .8em 0}
+#list.truyen small{font-size:1.3em;color:#9fb0b5;padding:.3em 1.05em 0}
+#doc{color-scheme:dark;position:fixed;inset:0;z-index:10;overflow-y:auto;overscroll-behavior:contain;background:#0b0f12;outline:none}
+#doc header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:rgba(9,14,16,.92)}
+#doc h2{flex:1;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#doc button{flex:none;min-height:44px;padding:0 14px;font-size:15px}
+#doc-pt{font-size:14px;color:#9fb0b5;font-variant-numeric:tabular-nums}
+#trang{width:min(100%,800px);margin:0 auto}
+#trang img{display:block;width:100%;height:auto}
+#doc footer{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:28px 12px 48px}
 @media (max-width:900px){#list p{font-size:1.9em}.pin{font-size:2em}.side button,.side .pv{font-size:1.9em}.info{top:15%;max-height:82%;padding:1.2em 1.5em}#list .info h3{font-size:2.6em}}
 @media (max-width:900px){#title .bgm{font-size:2.6em}}
-@media (orientation:portrait){#title .bgm{font-size:3.4em}#stage{margin-top:20vh}#title nav button{font-size:2.6em}#title p{font-size:2em}#bar button{font-size:1.9em}}
+@media (orientation:portrait){#list.truyen span{font-size:2.6em}#list.truyen small{font-size:2.1em}#title .bgm{font-size:3.4em}#stage{margin-top:20vh}#title nav button{font-size:2.6em}#title p{font-size:2em}#bar button{font-size:1.9em}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

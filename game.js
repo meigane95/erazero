@@ -100,7 +100,35 @@ function faction(p){
   const bs = p.nguoi.map(h => { const b = tag('button', h.ten); b.onclick = () => pick(h, b); return b; });
   side.append(...bs); el.list.append(im, side, info); pick(p.nguoi[0], bs[0]);
 }
-function goBack(){ if (back) back(); else closePanel(); }
+// Manhua: trình đọc cuộn dọc phủ cả cửa sổ, nằm ngoài #stage nên điện thoại dọc vẫn to; nhớ chỗ đọc dở theo từng chương
+const R = {box:$('#doc'), ten:$('#doc-ten'), pt:$('#doc-pt'), trang:$('#trang'), foot:$('#doc footer')};
+let reading = null, readTick = 0;
+const readMax = () => R.box.scrollHeight - R.box.clientHeight;
+function manhua(){
+  openPanel(`Manhua: ${MANHUA.ten}`); el.list.className = 'truyen';
+  for (const m of MANHUA.muc){
+    const v = m.trang.length > 1 ? store.get('manhua-' + m.ma) || 0 : 0;
+    const b = tag('button'), im = new Image(); im.src = `images/manhua/${m.bia}.webp`; im.alt = '';
+    b.append(im, tag('span', m.ten), tag('small', v > .98 ? 'Đã đọc xong' : v > .01 ? `Đọc tiếp từ ${Math.round(v * 100)}%` : m.trang.length > 1 ? MANHUA.phu : ''));
+    b.onclick = () => read(m); el.list.append(b);
+  }
+}
+function read(m){
+  clearTimeout(readTick); readTick = 0; reading = m; titleBg.pause(); R.box.hidden = false; R.ten.textContent = m.ten;
+  R.trang.replaceChildren(...m.trang.map(([f, w, h], k) => { const im = new Image(w, h); im.loading = k < 2 ? 'eager' : 'lazy'; im.alt = m.trang.length > 1 ? `${m.ten}, trang ${k + 1}` : m.ten; im.src = `images/manhua/${f}.webp`; return im; }));
+  const k = MANHUA.muc.indexOf(m), nut = (x, t) => { const b = tag('button', t); b.onclick = () => read(x); return b; };
+  R.foot.replaceChildren();
+  if (MANHUA.muc[k - 1]) R.foot.append(nut(MANHUA.muc[k - 1], '← ' + MANHUA.muc[k - 1].ten));
+  if (MANHUA.muc[k + 1]) R.foot.append(nut(MANHUA.muc[k + 1], MANHUA.muc[k + 1].ten + ' →'));
+  const v = m.trang.length > 1 ? store.get('manhua-' + m.ma) || 0 : 0;
+  R.box.scrollTop = v > .98 ? 0 : v * readMax(); readPos(); R.box.focus({preventScroll:true});
+}
+function readPos(){ readTick = 0; if (!reading) return; const x = readMax(), v = x > 0 ? Math.min(1, R.box.scrollTop / x) : 1; R.pt.textContent = Math.round(v * 100) + '%'; if (reading.trang.length > 1) store.set('manhua-' + reading.ma, v); }
+function docBack(){ clearTimeout(readTick); readPos(); reading = null; R.box.hidden = true; R.trang.replaceChildren(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) titleBg.play().catch(() => {}); manhua(); }
+R.box.addEventListener('scroll', () => { readTick ||= setTimeout(readPos, 150); }, {passive:true});
+// Xoay máy hay đổi cỡ cửa sổ thì giữ nguyên chỗ đang đọc
+addEventListener('resize', () => { if (reading && reading.trang.length > 1){ clearTimeout(readTick); readTick = 0; R.box.scrollTop = (store.get('manhua-' + reading.ma) || 0) * readMax(); } });
+function goBack(){ if (reading) docBack(); else if (back) back(); else closePanel(); }
 // Nhạc nền: trình duyệt chỉ cho phát sau lần bấm đầu tiên. Lựa chọn bật/tắt được nhớ lại.
 const VOL = .5, mainBgm = $('#bgm'); let bgm = mainBgm; mainBgm.volume = VOL;
 const scenes = NHAC.map(m => ({m, a: at(m.tu), b: at(m.den), el: null}));
@@ -125,7 +153,7 @@ function track(n){
 document.addEventListener('visibilitychange', () => document.hidden ? bgm.pause() : bgmStart());
 const act = {
   bgm: () => { const on = bgm.paused; store.set('nhac', on); if (on) bgmStart(); else bgm.pause(); },
-  about, cast,
+  about, cast, manhua, docBack,
   start: () => play(0),
   continue: () => { const n = at((store.get('auto') || {}).id); play(Math.max(0, n)); },
   chapters: () => { openPanel('Danh sách chương', true); chuong.forEach((c, k) => item(`${k + 1}. ${c.ten}`, '', () => play(at(c.tu)))); },
@@ -139,13 +167,13 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.bgm')) bgmStart();
   const b = e.target.closest('button');
   if (b) { if (b.dataset.a) { act[b.dataset.a](); b.blur(); } return; }
-  if (e.target.closest('#title,#panel')) return;
+  if (e.target.closest('#title,#panel,#doc')) return;
   setSkip(false); next();
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' && e.target.tagName !== 'BUTTON') bgmStart();
   if (e.key === 'Escape') return goBack();
-  if (e.target.tagName === 'BUTTON') return;
+  if (reading || e.target.tagName === 'BUTTON') return;
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) { setSkip(false); next(); } }
 });
 menu(); bgmStart();
