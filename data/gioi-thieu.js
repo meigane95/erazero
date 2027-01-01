@@ -2,7 +2,7 @@
 const GIOI_THIEU = [
 ["Cốt truyện", "Năm 2044, thảm họa Honkai giáng xuống, phá hủy 87% diện tích đất liền trên Trái Đất. Trước bờ vực diệt vong, nhân loại buộc phải gạt bỏ mọi ranh giới quốc gia, lập thành tổ chức Liên Hợp Nhân để cùng nhau chống chọi. Suốt hai mươi năm qua, họ vẫn gắng gượng tồn tại nhờ vũ khí tối thượng mang tên Thần Binh, do ME Corp chế tạo."],
 ["", "Tại thành phố Nagazora, một cô gái vô danh được đưa đến ME Corp làm đối tượng thí nghiệm bí mật. Tiến sĩ MEI đặt cho cô cái tên Kiana. Từ khoảnh khắc ấy, cuộc đời cô bắt đầu rẽ sang một hướng khác: lần đầu tiên, cô được biết đến thế giới bên ngoài, từng bước khám phá ý nghĩa của sự sống và lý do cô tồn tại."],
-["Tác phẩm", "Era ZERO (归零纪元) là phần truyện của Houkai Gakuen 2, do miHoYo phát triển."],
+["Tác phẩm", "Era ZERO là phần tiền truyện của HG2 của miHoYo, tuy nhiên nó không được hoàn thành mà bỏ dở giữa chừng."],
 ["Bản quyền", "Nhân vật, hình ảnh và cốt truyện © miHoYo."]
 ];
 // Mục Nhân vật: mỗi phe là một ghim trên bản đồ. x, y: vị trí ghim (% ngang, % dọc). pv: link video (không có thì bỏ).
