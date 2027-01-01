@@ -747,7 +747,7 @@ const TRUYEN = {
 {"id":"d0704","so":713,"n":"MEI","t":"Lại dám trực tiếp phá hoại tòa nhà tổng bộ... hành vi điên rồ này đúng là phần tử khủng bố chính hiệu.","b":"bai-dap-dem","s":[["mei","L",7],["himeko","R",2]],"noi":"mei"},
 {"id":"d0705","so":714,"n":"MEI","t":"Ừm, nhưng mấu chốt nhất là bây giờ, ngay cả mục đích của họ chúng ta cũng...","b":"bai-dap-dem","s":[["mei","L",7],["himeko","R",2]],"noi":"mei"},
 {"id":"d0706","so":715,"n":"Nghiên cứu viên","t":"Tiến sĩ MEI, xin hãy xem bản tin!","b":"bai-dap-dem","s":[["mei","L",7],["nghien-cuu-vien","R"]],"noi":"nghien-cuu-vien"},
-{"id":"d0707","so":716,"t":"Hiện xin phát sóng một bản tin khẩn cấp. 20 phút trước, trụ sở Liên Hợp Nhân tại thành phố Nagazora đã bị phần tử khủng bố không rõ danh tính tấn công. Chúng đã đặt bom trong và kích nổ, gây thiệt hại cực lớn cho tòa nhà!","b":"bai-dap-dem"},
+{"id":"d0707","so":716,"t":"Hiện xin phát sóng một bản tin khẩn cấp. 20 phút trước, trụ sở Liên Hợp Nhân tại thành phố Nagazora đã bị phần tử khủng bố không rõ danh tính tấn công. Chúng đã đặt bom và kích nổ, gây thiệt hại cực lớn cho tòa nhà!","b":"bai-dap-dem"},
 {"id":"d0708","so":717,"t":"Hiện tổ chức khủng bố gây ra sự việc này đã gửi thông điệp bằng giọng nói tới Liên Hợp Nhân, dưới đây là nội dung bản ghi âm.","b":"bai-dap-dem"},
 {"id":"d0709","so":718,"n":"Người đàn ông","t":"Hỡi nhân loại bị che mắt trong hạnh phúc vô tri, các người đã đắm chìm quá lâu trong nền hòa bình giả tạo rồi.","b":"bai-dap-dem"},
 {"id":"d0710","so":719,"n":"Người đàn ông","t":"Tự lừa dối bản thân chỉ khiến chúng ta lại gần vòng tay tử thần hơn, làm ngơ không thấy càng khiến chúng ta rơi xuống vực thẳm vạn trượng.","b":"bai-dap-dem"},
