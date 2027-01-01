@@ -45,7 +45,7 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 #title nav{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
 /* Cỡ chữ và nút menu chính: sửa 1.3em; 12px là mức nhỏ nhất trên điện thoại */
 #title nav button{font-size:max(1.3em,12px);padding:.5em 1.2em;min-width:10.5em}
-#title p{text-align:right;line-height:1.5;font-size:.95em;color:#c3cfd3}
+#title p{position:absolute;left:3.7em;bottom:2.5em;text-align:left;line-height:1.5;font-size:.95em;color:#e3eaec;text-shadow:0 0 .3em #000,0 .05em .6em #000}
 #panel{color-scheme:dark;position:absolute;inset:0;display:none;flex-direction:column;background:rgba(9,14,16,.96);cursor:default}
 #panel header{display:flex;justify-content:space-between;align-items:center;padding:1.4em 4em}
 #panel h2{font-size:2.2em;font-weight:600}
@@ -97,5 +97,5 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 #doc footer{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:28px 12px 48px}
 @media (max-width:900px){#list p{font-size:1.9em}.pin{font-size:2em}.side button,.side .pv{font-size:1.9em}.info{top:15%;max-height:82%;padding:1.2em 1.5em}#list .info h3{font-size:2.6em}}
 @media (max-width:900px){#title .bgm{font-size:2.6em}}
-@media (orientation:portrait){#list.truyen span{font-size:2.6em}#list.truyen small{font-size:2.1em}#title .bgm{font-size:3.4em}#stage{margin-top:20vh}#title nav button{font-size:2.6em}#title p{font-size:2em}#bar button{font-size:1.9em}}
+@media (orientation:portrait){#list.truyen span{font-size:2.6em}#list.truyen small{font-size:2.1em}#title .bgm{font-size:3.4em}#stage{margin-top:20vh}#title nav button{font-size:2.6em}#title p{font-size:2em;left:1.75em;bottom:1.2em;max-width:16.5em}#bar button{font-size:1.9em}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
