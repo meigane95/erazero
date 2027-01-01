@@ -98,10 +98,11 @@ function faction(p){
   if (p.pv){ const v = tag('a', '▶ Xem PV', 'pv'); v.href = p.pv; v.target = '_blank'; v.rel = 'noopener'; side.append(v); }
   const pick = (h, b) => {
     side.querySelector('.on')?.classList.remove('on'); b.classList.add('on');
+    const viet = h => { info.replaceChildren(tag('h3', h.ten), tag('small', h.goc), ...(h.so ? [tag('p', h.so, 'so')] : []), ...h.mota.map(t => tag('p', t))); info.scrollTop = 0; };
     const set = (f, t, x) => { im.src = 'images/nhan-vat/' + f; im.alt = t; forms.querySelector('.on')?.classList.remove('on'); x?.classList.add('on'); };
-    forms.replaceChildren(...(h.hinh || []).map(([f, t]) => { const x = tag('button', t); x.onclick = () => set(f, `${h.ten}: ${t}`, x); return x; }));
+    forms.replaceChildren(...(h.hinh || []).map(([f, t, rieng]) => { const x = tag('button', t); x.onclick = () => { set(f, `${h.ten}: ${t}`, x); if (rieng) viet({...h, ...rieng}); }; return x; }));
     im.classList.toggle('co-nut', !!h.hinh); set(h.hinh ? h.hinh[0][0] : h.anh || nhanVat[h.ma].anh, h.ten, forms.firstChild);
-    info.replaceChildren(tag('h3', h.ten), tag('small', h.goc), ...(h.so ? [tag('p', h.so, 'so')] : []), ...h.mota.map(t => tag('p', t))); info.scrollTop = 0;
+    viet({...h, ...h.hinh?.[0][2]});
   };
   const bs = p.nguoi.map(h => { const b = tag('button', h.ten); b.onclick = () => pick(h, b); return b; });
   side.append(...bs); el.list.append(im, forms, side, info); pick(p.nguoi[0], bs[0]);
