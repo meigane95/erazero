@@ -26,8 +26,8 @@ const NEN = {
 "cg2": {ten: "CG: Kiểm tra sức khỏe", anh: "images/cg/cg2.webp"},
 "cg3": {ten: "CG: Dạo phố", anh: "images/cg/cg3.webp"},
 "cg4": {ten: "CG: Vụ bắt cóc trên cầu", anh: "images/cg/cg4.webp"},
-"cg5": {ten: "CG: Mei nhìn tòa nhà cháy", anh: "images/cg/cg5.webp"},
+"cg5": {ten: "CG: MEI nhìn tòa nhà cháy", anh: "images/cg/cg5.webp"},
 "cg6": {ten: "CG: Lời tuyên ngôn", anh: "images/cg/cg6.webp"},
-"cg7": {ten: "CG: Kevin và Mei", anh: "images/cg/cg7.webp"},
-"cg8": {ten: "CG: Mei trước màn hình", anh: "images/cg/cg8.webp"}
+"cg7": {ten: "CG: Kevin và MEI", anh: "images/cg/cg7.webp"},
+"cg8": {ten: "CG: MEI trước màn hình", anh: "images/cg/cg8.webp"}
 };
