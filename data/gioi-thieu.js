@@ -1,7 +1,7 @@
 // Nội dung nút "Giới thiệu" và "Nhân vật". Sửa chữ ở đây rồi tăng ?v= trong index.html.
 const GIOI_THIEU = [
-["Cốt truyện", "Năm 2044, thảm họa Honkai đã phá hủy 87% đất liền trên Trái Đất. Nhân loại xóa bỏ ranh giới quốc gia, lập nên Liên Hợp Nhân và cầm cự suốt hai mươi năm nhờ vũ khí tối thượng Binh Thần của ME Corp."],
-["", "Tại thành phố Nagazora, một cô gái không tên được đưa đến ME Corp làm vật thí nghiệm. Tiến sĩ Mei đặt tên cho cô là Kiana. Từ đó, Kiana bắt đầu tìm hiểu thế giới bên ngoài và đi tìm lý do để sống."],
+["Cốt truyện", "Năm 2044, thảm họa Honkai giáng xuống, phá hủy 87% diện tích đất liền trên Trái Đất. Trước bờ vực diệt vong, nhân loại buộc phải gạt bỏ mọi ranh giới quốc gia, lập thành tổ chức Liên Hợp Nhân để cùng nhau chống chọi. Suốt hai mươi năm qua, họ vẫn gắng gượng tồn tại nhờ vũ khí tối thượng mang tên Binh Thần, do ME Corp chế tạo."],
+["", "Tại thành phố Nagazora, một cô gái vô danh được đưa đến ME Corp làm đối tượng thí nghiệm bí mật. Tiến sĩ Mei đặt cho cô cái tên Kiana. Từ khoảnh khắc ấy, cuộc đời cô bắt đầu rẽ sang một hướng khác: lần đầu tiên, cô được biết đến thế giới bên ngoài, từng bước khám phá ý nghĩa của sự sống và lý do cô tồn tại."],
 ["Tác phẩm", "Era ZERO (归零纪元) là phần truyện của Houkai Gakuen 2, do miHoYo phát triển."],
 ["Bản quyền", "Nhân vật, hình ảnh và cốt truyện © miHoYo."]
 ];
