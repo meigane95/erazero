@@ -71,9 +71,9 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 .pin:hover,.pin:focus-visible{background:#b9822c;color:#fff}
 #list.fac::before{content:"";position:absolute;inset:0;background:rgba(22,24,28,.88)}
 .fac .pic{position:absolute;left:23%;top:4%;width:42%;height:94%;object-fit:contain}
-.fac .pic.co-nut{height:84%}
-.hinh{position:absolute;left:23%;width:42%;bottom:3.5%;display:flex;justify-content:center;gap:.7em}
-.hinh button{font-size:1.5em;padding:.4em .9em}
+.fac .pic.co-nut{height:80%}
+.hinh{position:absolute;left:26.5%;width:36%;bottom:2.5%;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+.hinh button{font-size:1.4em;padding:.35em .8em}
 .hinh .on{background:#f3f3f1;color:#222;font-weight:600}
 #list .info .so{color:#f0b85c}
 .side{position:absolute;left:5%;top:15%;bottom:4%;width:21em;display:flex;flex-direction:column;gap:.7em;overflow-y:auto}
@@ -101,7 +101,7 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 #trang{width:min(100%,800px);margin:0 auto}
 #trang img{display:block;width:100%;height:auto}
 #doc footer{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:28px 12px 48px}
-@media (max-width:900px){.hinh{gap:.4em}.hinh button{font-size:1.7em;padding:.45em .7em;white-space:nowrap}#list p{font-size:1.9em}.pin{font-size:2em}.side button,.side .pv{font-size:1.9em}.info{top:15%;max-height:82%;padding:1.2em 1.5em}#list .info h3{font-size:2.6em}}
+@media (max-width:900px){.hinh{gap:.4em}.hinh button{font-size:1.55em;padding:.35em .6em;white-space:nowrap}#list p{font-size:1.9em}.pin{font-size:2em}.side button,.side .pv{font-size:1.9em}.info{top:15%;max-height:82%;padding:1.2em 1.5em}#list .info h3{font-size:2.6em}}
 @media (max-width:900px){#title .bgm{font-size:2.6em}}
 /* Điện thoại cầm dọc: xoay cả sân khấu 90 độ thành màn hình ngang. Trình đọc Manhua (#doc) nằm ngoài nên vẫn đọc dọc */
 @media (orientation:portrait) and (pointer:coarse){#stage{inset:auto;left:50%;top:50%;margin:0;width:min(100vh,200vw);width:min(100dvh,200dvw);font-size:min(1vh,2vw);font-size:min(1dvh,2dvw);transform:translate(-50%,-50%) rotate(90deg)}}
