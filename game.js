@@ -89,16 +89,18 @@ function cast(){
 }
 function faction(p){
   openPanel(''); el.panel.classList.add('full'); el.list.className = 'fac'; back = cast;
-  const side = tag('div', '', 'side'), info = tag('div', '', 'info'), im = new Image(); im.className = 'pic';
+  const side = tag('div', '', 'side'), info = tag('div', '', 'info'), im = new Image(), forms = tag('div', '', 'hinh'); im.className = 'pic';
   side.append(tag('h3', p.ten), tag('small', p.goc));
   if (p.pv){ const v = tag('a', '▶ Xem PV', 'pv'); v.href = p.pv; v.target = '_blank'; v.rel = 'noopener'; side.append(v); }
   const pick = (h, b) => {
     side.querySelector('.on')?.classList.remove('on'); b.classList.add('on');
-    im.src = 'images/nhan-vat/' + (h.anh || nhanVat[h.ma].anh); im.classList.toggle('the', !!h.anh); im.alt = h.ten;
-    info.replaceChildren(tag('h3', h.ten), tag('small', h.goc), ...h.mota.map(t => tag('p', t))); info.scrollTop = 0;
+    const set = (f, t, x) => { im.src = 'images/nhan-vat/' + f; im.alt = t; forms.querySelector('.on')?.classList.remove('on'); x?.classList.add('on'); };
+    forms.replaceChildren(...(h.hinh || []).map(([f, t]) => { const x = tag('button', t); x.onclick = () => set(f, `${h.ten}: ${t}`, x); return x; }));
+    im.classList.toggle('co-nut', !!h.hinh); set(h.hinh ? h.hinh[0][0] : h.anh || nhanVat[h.ma].anh, h.ten, forms.firstChild);
+    info.replaceChildren(tag('h3', h.ten), tag('small', h.goc), ...(h.so ? [tag('p', h.so, 'so')] : []), ...h.mota.map(t => tag('p', t))); info.scrollTop = 0;
   };
   const bs = p.nguoi.map(h => { const b = tag('button', h.ten); b.onclick = () => pick(h, b); return b; });
-  side.append(...bs); el.list.append(im, side, info); pick(p.nguoi[0], bs[0]);
+  side.append(...bs); el.list.append(im, forms, side, info); pick(p.nguoi[0], bs[0]);
 }
 // Manhua: trình đọc cuộn dọc phủ cả cửa sổ, nằm ngoài #stage nên điện thoại dọc vẫn to; nhớ chỗ đọc dở theo từng chương
 const R = {box:$('#doc'), ten:$('#doc-ten'), pt:$('#doc-pt'), trang:$('#trang'), foot:$('#doc footer')};

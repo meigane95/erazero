@@ -23,7 +23,9 @@ body{font-family:"Segoe UI","Noto Sans","Microsoft YaHei","PingFang SC","Noto Sa
 #next{position:absolute;right:1.4em;bottom:.5em;font-size:1.3em;color:#e2b45c;animation:b 1s infinite alternate}
 @keyframes b{to{transform:translateY(.25em)}}
 #bar{position:absolute;right:1em;top:1em;display:flex;gap:.5em}
-button{font:inherit;color:inherit;background:rgba(16,22,22,.75);border:1px solid rgba(255,255,255,.18);cursor:pointer}
+button{font:inherit;color:inherit;background:rgba(16,22,22,.75);border:1px solid rgba(255,255,255,.18);cursor:pointer;border-radius:var(--bo)}
+/* Độ bo góc của mọi nút: 0 = vuông, số lớn = tròn hơn */
+:root{--bo:.6em}
 button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:none}
 #bar button{padding:.45em .9em;font-size:1.15em}
 .bgm svg{display:block;width:1.35em;height:1.35em;fill:currentColor}
@@ -69,11 +71,15 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 .pin:hover,.pin:focus-visible{background:#b9822c;color:#fff}
 #list.fac::before{content:"";position:absolute;inset:0;background:rgba(22,24,28,.88)}
 .fac .pic{position:absolute;left:23%;top:4%;width:42%;height:94%;object-fit:contain}
-.fac .pic.the{left:34%;top:24%;width:auto;height:52%;clip-path:polygon(16% 0,100% 0,100% 87%,84% 100%,0 100%,0 13%)}
+.fac .pic.co-nut{height:84%}
+.hinh{position:absolute;left:23%;width:42%;bottom:3.5%;display:flex;justify-content:center;gap:.7em}
+.hinh button{font-size:1.5em;padding:.4em .9em}
+.hinh .on{background:#f3f3f1;color:#222;font-weight:600}
+#list .info .so{color:#f0b85c}
 .side{position:absolute;left:5%;top:15%;bottom:4%;width:21em;display:flex;flex-direction:column;gap:.7em;overflow-y:auto}
 #list .side h3{font-size:2.5em;line-height:1.15;font-weight:800;font-style:italic;color:#fff;margin:0;text-shadow:.08em .08em 0 #1487b8}
 .side small,.info small{font-size:1.5em;color:#9fb0b5}
-.side .pv{flex:none;font-size:1.5em;padding:.5em .8em;margin:.3em 0 .5em;color:#6fd3e6;border:1px solid #3b7f90;background:rgba(10,30,38,.8);text-decoration:none}
+.side .pv{flex:none;border-radius:var(--bo);font-size:1.5em;padding:.5em .8em;margin:.3em 0 .5em;color:#6fd3e6;border:1px solid #3b7f90;background:rgba(10,30,38,.8);text-decoration:none}
 .side .pv:hover,.side .pv:focus-visible{background:#175a6d;color:#fff;outline:none}
 .side button{flex:none;font-size:1.6em;padding:.4em .8em;text-align:left}
 .side .on{background:#f3f3f1;color:#222;font-weight:600}
@@ -95,7 +101,7 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 #trang{width:min(100%,800px);margin:0 auto}
 #trang img{display:block;width:100%;height:auto}
 #doc footer{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:28px 12px 48px}
-@media (max-width:900px){#list p{font-size:1.9em}.pin{font-size:2em}.side button,.side .pv{font-size:1.9em}.info{top:15%;max-height:82%;padding:1.2em 1.5em}#list .info h3{font-size:2.6em}}
+@media (max-width:900px){.hinh{gap:.4em}.hinh button{font-size:1.7em;padding:.45em .7em;white-space:nowrap}#list p{font-size:1.9em}.pin{font-size:2em}.side button,.side .pv{font-size:1.9em}.info{top:15%;max-height:82%;padding:1.2em 1.5em}#list .info h3{font-size:2.6em}}
 @media (max-width:900px){#title .bgm{font-size:2.6em}}
 /* Điện thoại cầm dọc: xoay cả sân khấu 90 độ thành màn hình ngang. Trình đọc Manhua (#doc) nằm ngoài nên vẫn đọc dọc */
 @media (orientation:portrait) and (pointer:coarse){#stage{inset:auto;left:50%;top:50%;margin:0;width:min(100vh,200vw);width:min(100dvh,200dvw);font-size:min(1vh,2vw);font-size:min(1dvh,2dvw);transform:translate(-50%,-50%) rotate(90deg)}}
