@@ -1,3 +1,5 @@
+/* Font menu, giống trang Azure Waters */
+@font-face{font-family:"Bahnschrift Menu";src:url(fonts/bahnschrift.woff2) format("woff2");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html,body{height:100%;background:#000;overflow:hidden}
@@ -39,9 +41,11 @@ button:hover,button:focus-visible{border-color:#e2b45c;color:#ffdf9e;outline:non
 #title nav,#title p{position:relative;z-index:2;text-shadow:0 .05em .35em rgba(0,0,0,.7)}
 #title h1{position:absolute;z-index:2;top:1.5em;right:1.5em;width:23em;font-size:1em;line-height:0}
 #title h1 img{width:100%;height:auto}
-#title nav{display:grid;grid-template-columns:1fr 1fr;gap:1em}
-#title nav button{font-size:1.7em;padding:.6em 1.6em;min-width:12em}
-#title p{text-align:right;line-height:1.5;font-size:1.15em;color:#c3cfd3}
+#title nav,#title p{font-family:"Bahnschrift Menu",Bahnschrift,"Segoe UI",sans-serif}
+#title nav{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+/* Cỡ chữ và nút menu chính: sửa 1.3em; 12px là mức nhỏ nhất trên điện thoại */
+#title nav button{font-size:max(1.3em,12px);padding:.5em 1.2em;min-width:10.5em}
+#title p{text-align:right;line-height:1.5;font-size:.95em;color:#c3cfd3}
 #panel{color-scheme:dark;position:absolute;inset:0;display:none;flex-direction:column;background:rgba(9,14,16,.96);cursor:default}
 #panel header{display:flex;justify-content:space-between;align-items:center;padding:1.4em 4em}
 #panel h2{font-size:2.2em;font-weight:600}
